@@ -94,9 +94,9 @@ const SHEET_CSV='';
 const WPP='59897260068';
 const TIENDA='RAKKON';
 const FALLBACK=[
- {nombre:'Bubblegum',categoria:'Cápsulas 1ML',sabor:'Chicle',precio:52000,stock:9,foto:'',mostrar:'si'},
- {nombre:'OG Kush',categoria:'Cápsulas 1ML',sabor:'',precio:52000,stock:7,foto:'',mostrar:'si'},
- {nombre:'Gorilla Glue',categoria:'Cápsulas 1ML',sabor:'',precio:52000,stock:10,foto:'',mostrar:'si'},
+ {nombre:'Bubblegum',categoria:'Cápsulas 1ML',sabor:'Chicle',precio:52000,stock:9,foto:'img/bubblegum.svg',mostrar:'si'},
+ {nombre:'OG Kush',categoria:'Cápsulas 1ML',sabor:'',precio:52000,stock:7,foto:'img/og-kush.svg',mostrar:'si'},
+ {nombre:'Gorilla Glue',categoria:'Cápsulas 1ML',sabor:'',precio:52000,stock:10,foto:'img/gorilla-glue.svg',mostrar:'si'},
  {nombre:'Combo 3',categoria:'Cápsulas 1ML',precio:135000},
  {nombre:'Combo 5',categoria:'Cápsulas 1ML',precio:200000}];
 const POCO=3;
@@ -109,7 +109,7 @@ const ICON='<svg viewBox="0 0 40 80" aria-hidden="true"><rect x="10" y="14" widt
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)};
 let P=[],COMBOS={},cart={},loaded=false;
 
-function photoUrl(u){u=String(u||'').trim();if(!/^https:\/\//.test(u))return'';
+function photoUrl(u){u=String(u||'').trim();if(/^img\/[\w.-]+\.(svg|png|jpe?g|webp)$/i.test(u))return u;if(!/^https:\/\//.test(u))return'';
   const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
   return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w800':u}
 function parseCSV(t){const rows=[];let r=[],f='',q=false;
